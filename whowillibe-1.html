@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhoWillIBe — Every Choice Shapes Who You'll Be</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── CSS Variables ─────────────────────────────── */
+    :root {
+      --teal:      #6EE7B7;
+      --teal-dark: #34D399;
+      --lavender:  #A78BFA;
+      --lav-dark:  #7C3AED;
+      --white:     #F9FAFB;
+      --dark:      #1F2937;
+      --gray:      #6B7280;
+      --light:     #E5E7EB;
+      --card-bg:   #ffffff;
+      --radius:    18px;
+      --shadow:    0 8px 32px rgba(31,41,55,.10);
+    }
+
+    /* ─── Reset ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── Utility ────────────────────────────────────── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+    .btn-primary { background: var(--teal); color: var(--dark); }
+    .btn-lav    { background: var(--lavender); color: #fff; }
+    .btn-outline { background: transparent; border: 2px solid var(--teal); color: var(--dark); }
+
+    /* ─── Navbar ─────────────────────────────────────── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(249,250,251,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--light);
+    }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 24px; max-width: 1160px; margin: 0 auto;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1.35rem; font-weight: 800; color: var(--dark); text-decoration: none;
+    }
+    .logo-icon {
+      width: 38px; height: 38px; background: var(--teal);
+      border-radius: 10px; display: grid; place-items: center;
+      font-size: 1.2rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--gray); font-weight: 500;
+      font-size: .95rem; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--dark); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--dark); border-radius: 2px; }
+
+    /* ─── Hero ───────────────────────────────────────── */
+    .hero {
+      min-height: 88vh;
+      display: flex; align-items: center;
+      background: linear-gradient(135deg, #f0fdf4 0%, #ede9fe 60%, #f9fafb 100%);
+      position: relative; overflow: hidden;
+      padding: 80px 24px 60px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 15% 50%, rgba(110,231,183,.35) 0%, transparent 50%),
+        radial-gradient(circle at 85% 20%, rgba(167,139,250,.3) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+      max-width: 1160px; margin: 0 auto; width: 100%; position: relative; z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(110,231,183,.25); border: 1px solid var(--teal);
+      color: #065f46; border-radius: 50px; padding: 6px 16px;
+      font-size: .82rem; font-weight: 600; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: 20px; color: var(--dark);
+    }
+    .hero h1 span { color: var(--lav-dark); }
+    .hero p {
+      font-size: 1.1rem; color: var(--gray); line-height: 1.7;
+      margin-bottom: 32px; max-width: 440px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 48px; flex-wrap: wrap;
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--dark); }
+    .stat-label { font-size: .78rem; color: var(--gray); }
+
+    /* Floating illustration */
+    .hero-visual {
+      display: flex; flex-direction: column; gap: 20px; align-items: center;
+    }
+    .hero-card-big {
+      background: #fff; border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 32px;
+      width: 100%; max-width: 400px;
+      display: flex; flex-direction: column; gap: 16px;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+    .hero-card-big .big-emoji { font-size: 4rem; text-align: center; }
+    .hero-card-big h3 { font-size: 1.1rem; font-weight: 700; text-align: center; }
+    .hero-card-big p { font-size: .85rem; color: var(--gray); text-align: center; }
+    .progress-bar-wrap { background: var(--light); border-radius: 50px; height: 10px; overflow: hidden; }
+    .progress-bar { height: 100%; border-radius: 50px; background: linear-gradient(90deg, var(--teal), var(--lavender)); width: 70%; }
+    .mini-cards { display: flex; gap: 12px; width: 100%; max-width: 400px; }
+    .mini-card {
+      flex: 1; background: #fff; border-radius: 14px;
+      padding: 16px; box-shadow: var(--shadow); text-align: center;
+    }
+    .mini-card .mc-emoji { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+    .mini-card p { font-size: .7rem; font-weight: 600; color: var(--dark); }
+
+    /* ─── Section Shared ─────────────────────────────── */
+    section { padding: 88px 24px; }
+    .section-label {
+      display: inline-block;
+      background: rgba(110,231,183,.2); color: #065f46;
+      border-radius: 50px; padding: 4px 14px;
+      font-size: .78rem; font-weight: 700; margin-bottom: 12px;
+    }
+    .section-title { font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 800; margin-bottom: 12px; }
+    .section-sub   { font-size: 1rem; color: var(--gray); line-height: 1.7; max-width: 540px; }
+    .section-head  { text-align: center; margin-bottom: 56px; }
+    .section-head .section-sub { margin: 0 auto; }
+
+    /* ─── How it Works ───────────────────────────────── */
+    .steps { background: #fff; }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 28px;
+    }
+    .step-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 36px 28px; text-align: center;
+      border: 1.5px solid var(--light);
+      transition: border-color .3s, box-shadow .3s, transform .3s;
+      position: relative; overflow: hidden;
+    }
+    .step-card:hover { border-color: var(--teal); box-shadow: var(--shadow); transform: translateY(-4px); }
+    .step-card::before {
+      content: attr(data-step);
+      position: absolute; top: 16px; right: 20px;
+      font-size: 4rem; font-weight: 900; color: rgba(110,231,183,.15);
+      line-height: 1;
+    }
+    .step-icon {
+      width: 72px; height: 72px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 2rem;
+      margin: 0 auto 20px;
+    }
+    .step-icon.teal   { background: rgba(110,231,183,.2); }
+    .step-icon.lav    { background: rgba(167,139,250,.2); }
+    .step-icon.green  { background: rgba(52,211,153,.2); }
+    .step-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .step-card p  { font-size: .88rem; color: var(--gray); line-height: 1.7; }
+
+    /* ─── Career Types ───────────────────────────────── */
+    .careers { background: linear-gradient(180deg, #f0fdf4 0%, #ede9fe 100%); }
+    .career-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .career-card {
+      background: #fff; border-radius: var(--radius);
+      padding: 28px; box-shadow: var(--shadow);
+      cursor: pointer; transition: transform .3s, box-shadow .3s;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .career-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(31,41,55,.14); }
+    .cc-icon {
+      width: 60px; height: 60px; border-radius: 14px;
+      display: grid; place-items: center; font-size: 1.8rem;
+    }
+    .career-card h3 { font-size: 1rem; font-weight: 700; }
+    .career-card p  { font-size: .82rem; color: var(--gray); line-height: 1.6; flex: 1; }
+    .cc-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 50px;
+      font-size: .72rem; font-weight: 600;
+    }
+
+    /* ─── Quiz Section ───────────────────────────────── */
+    #quiz { background: #fff; }
+    .quiz-box {
+      max-width: 720px; margin: 0 auto;
+      background: var(--white); border-radius: 24px;
+      box-shadow: 0 12px 48px rgba(31,41,55,.1);
+      overflow: hidden;
+    }
+    .quiz-header {
+      background: linear-gradient(135deg, var(--teal), var(--lavender));
+      padding: 32px 40px;
+    }
+    .quiz-header h2 { font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .quiz-header p  { color: rgba(255,255,255,.85); font-size: .9rem; }
+    .quiz-progress-wrap {
+      background: rgba(255,255,255,.3); border-radius: 50px; height: 8px; margin-top: 16px;
+    }
+    .quiz-progress {
+      height: 100%; background: #fff; border-radius: 50px;
+      transition: width .4s ease; width: 0%;
+    }
+    .quiz-progress-label {
+      color: rgba(255,255,255,.85); font-size: .78rem; margin-top: 6px;
+    }
+    .quiz-body { padding: 40px; }
+    .q-number {
+      font-size: .8rem; font-weight: 700; color: var(--lavender);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+    }
+    .q-text { font-size: 1.2rem; font-weight: 700; color: var(--dark); margin-bottom: 28px; line-height: 1.5; }
+    .q-options { display: flex; flex-direction: column; gap: 12px; }
+    .q-opt {
+      padding: 16px 20px; border-radius: 12px;
+      border: 2px solid var(--light); background: #fff;
+      font-family: 'Poppins', sans-serif; font-size: .95rem; font-weight: 500;
+      color: var(--dark); cursor: pointer; text-align: left;
+      transition: border-color .2s, background .2s, transform .15s;
+    }
+    .q-opt:hover { border-color: var(--teal); background: rgba(110,231,183,.08); transform: translateX(4px); }
+    .q-opt.selected { border-color: var(--teal); background: rgba(110,231,183,.15); }
+    .quiz-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 32px;
+    }
+    .quiz-nav .btn { font-size: .9rem; padding: 12px 28px; }
+    #quiz-result { display: none; }
+    .result-header {
+      background: linear-gradient(135deg, #1F2937, #374151);
+      padding: 40px; text-align: center; color: #fff;
+    }
+    .result-header .trophy { font-size: 4rem; display: block; margin-bottom: 12px; }
+    .result-header h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+    .result-header p { color: rgba(255,255,255,.75); font-size: .9rem; }
+    .result-body { padding: 40px; }
+    .result-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; }
+    .result-careers { display: flex; flex-direction: column; gap: 16px; }
+    .result-career-card {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px; border-radius: 14px; border: 2px solid var(--light);
+      transition: border-color .2s;
+    }
+    .result-career-card:first-child { border-color: var(--teal); }
+    .rcc-icon { font-size: 2.2rem; flex-shrink: 0; }
+    .rcc-content h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .rcc-content p  { font-size: .82rem; color: var(--gray); margin-bottom: 8px; }
+    .rcc-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .rcc-tag {
+      padding: 3px 10px; border-radius: 50px; font-size: .7rem; font-weight: 600;
+      background: rgba(110,231,183,.2); color: #065f46;
+    }
+    .rcc-tag.lav { background: rgba(167,139,250,.2); color: #5b21b6; }
+    .salary-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(52,211,153,.15); color: #065f46;
+      border-radius: 50px; padding: 4px 12px; font-size: .78rem; font-weight: 700;
+      margin-top: 8px;
+    }
+    .result-retry { text-align: center; margin-top: 28px; }
+
+    /* ─── FAQ / Tips ─────────────────────────────────── */
+    .tips { background: linear-gradient(135deg, #f0fdf4 0%, #ede9fe 100%); }
+    .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; }
+    .tip-card {
+      background: #fff; border-radius: var(--radius); padding: 28px;
+      box-shadow: var(--shadow); display: flex; gap: 18px;
+    }
+    .tip-num {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--teal), var(--lavender));
+      display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 1rem;
+    }
+    .tip-card h4 { font-weight: 700; margin-bottom: 6px; }
+    .tip-card p  { font-size: .85rem; color: var(--gray); line-height: 1.6; }
+
+    /* ─── CTA Banner ─────────────────────────────────── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--dark) 0%, #374151 100%);
+      padding: 80px 24px; text-align: center; color: #fff;
+    }
+    .cta-banner h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 900; margin-bottom: 16px; }
+    .cta-banner p  { color: rgba(255,255,255,.7); font-size: 1rem; margin-bottom: 32px; }
+
+    /* ─── Footer ─────────────────────────────────────── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,.6);
+      padding: 48px 24px 28px;
+    }
+    .footer-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+    }
+    .footer-brand .logo { color: #fff; margin-bottom: 12px; }
+    .footer-brand p { font-size: .85rem; line-height: 1.7; }
+    footer h5 { color: #fff; font-weight: 700; margin-bottom: 16px; font-size: .9rem; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    footer ul a { text-decoration: none; color: rgba(255,255,255,.55); font-size: .85rem; transition: color .2s; }
+    footer ul a:hover { color: var(--teal); }
+    .footer-bottom {
+      max-width: 1160px; margin: 36px auto 0;
+      border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .82rem; flex-wrap: wrap; gap: 12px;
+    }
+    .social-links { display: flex; gap: 12px; }
+    .social-links a {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.1); display: grid; place-items: center;
+      text-decoration: none; color: #fff; font-size: .9rem; transition: background .2s;
+    }
+    .social-links a:hover { background: var(--teal); color: var(--dark); }
+
+    /* ─── Responsive ─────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin: 0 auto 32px; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { display: none; }
+      .steps-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .tips-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .quiz-body { padding: 28px 20px; }
+      .quiz-header { padding: 24px 20px; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+
+    /* ─── Scroll Reveal ──────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<header>
+  <nav>
+    <a href="#" class="logo">
+      <span class="logo-icon">🔭</span>
+      WhoWillIBe
+    </a>
+    <ul class="nav-links">
+      <li><a href="#how-it-works">Cara Kerja</a></li>
+      <li><a href="#careers">Jalur Karir</a></li>
+      <li><a href="#quiz">Mulai Quiz</a></li>
+      <li><a href="#tips">Tips</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#quiz" class="btn btn-primary">Mulai Quiz ✨</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <!-- Left -->
+    <div class="hero-text">
+      <span class="hero-badge">✨ Untuk Remaja SMP &amp; SMA</span>
+      <h1>Every Choice<br/>Shapes <span>Who You'll Be</span></h1>
+      <p>
+        Bingung mau jadi apa? Jawab quiz singkat kami dan temukan karir
+        yang paling cocok dengan kepribadian &amp; minat kamu!
+      </p>
+      <div class="hero-actions">
+        <a href="#quiz" class="btn btn-primary">🚀 Mulai Quiz Sekarang</a>
+        <a href="#how-it-works" class="btn btn-outline">Pelajari Lebih Lanjut</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">20+</span><span class="stat-label">Pilihan Karir</span></div>
+        <div class="stat"><span class="stat-num">10</span><span class="stat-label">Pertanyaan Quiz</span></div>
+        <div class="stat"><span class="stat-num">3 min</span><span class="stat-label">Waktu Pengerjaan</span></div>
+      </div>
+    </div>
+    <!-- Right visual -->
+    <div class="hero-visual">
+      <div class="hero-card-big">
+        <div class="big-emoji">🎯</div>
+        <h3>Temukan Potensimu!</h3>
+        <p>Kepribadianmu adalah kunci karir impianmu</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar"></div>
+        </div>
+        <p style="font-size:.75rem;color:var(--gray);text-align:center">Kecocokan 70%</p>
+      </div>
+      <div class="mini-cards">
+        <div class="mini-card"><span class="mc-emoji">💻</span><p>Tech</p></div>
+        <div class="mini-card"><span class="mc-emoji">🎨</span><p>Kreatif</p></div>
+        <div class="mini-card"><span class="mc-emoji">🧑‍⚕️</span><p>Medis</p></div>
+        <div class="mini-card"><span class="mc-emoji">📊</span><p>Bisnis</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ HOW IT WORKS ══════════════ -->
+<section class="steps" id="how-it-works">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Cara Kerja</span>
+      <h2 class="section-title">3 Langkah Mudah</h2>
+      <p class="section-sub">Dari quiz singkat ke rekomendasi karir yang personal — cepat, mudah, dan akurat.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal" data-step="1">
+        <div class="step-icon teal">🧩</div>
+        <h3>Jawab Quiz</h3>
+        <p>Jawab 10 pertanyaan singkat tentang kepribadian, minat, dan cara kamu bekerja. Tidak ada jawaban yang benar atau salah!</p>
+      </div>
+      <div class="step-card reveal" data-step="2">
+        <div class="step-icon lav">⚙️</div>
+        <h3>Analisis Hasil</h3>
+        <p>Sistem kami memetakan jawabanmu ke dalam archetype kepribadian dan mencocokkan dengan ratusan data karir modern.</p>
+      </div>
+      <div class="step-card reveal" data-step="3">
+        <div class="step-icon green">🗺️</div>
+        <h3>Eksplorasi Karir</h3>
+        <p>Dapatkan rekomendasi pekerjaan lengkap dengan deskripsi, skill, jurusan kuliah, dan perkiraan gaji.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CAREER TYPES ══════════════ -->
+<section class="careers" id="careers">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Jalur Karir</span>
+      <h2 class="section-title">Temukan Jalurmu</h2>
+      <p class="section-sub">8 archetype karir yang mencerminkan berbagai kepribadian — kamu yang mana?</p>
+    </div>
+    <div class="career-grid">
+      <div class="career-card reveal">
+        <div class="cc-icon" style="background:rgba(110,231,183,.2)">🎨</div>
+        <h3>The Creative Explorer</h3>
+        <p>Kamu berpikir out-of-the-box, suka seni, desain, dan ekspresi diri.</p>
+        <span class="cc-tag" style="background:rgba(110,231,183,.2);color:#065f46">Desainer · Animator · Content Creator</span>
+      </div>
+      <div class="career-card reveal">
+        <div class="cc-icon" style="background:rgba(167,139,250,.2)">💻</div>
+        <h3>The Tech Innovator</h3>
+        <p>Kamu analitis, suka memecahkan masalah, dan tertarik teknologi.</p>
+        <span class="cc-tag" style="background:rgba(167,139,250,.2);color:#5b21b6">Developer · Data Scientist · Engineer</span>
+      </div>
+      <div class="career-card reveal">
+        <div class="cc-icon" style="background:rgba(252,211,77,.2)">🤝</div>
+        <h3>The Community Builder</h3>
+        <p>Kamu suka membantu orang lain, berempati, dan membangun komunitas.</p>
+        <span class="cc-tag" style="background:rgba(252,211,77,.2);color:#92400e">Konselor · HR · Social Worker</span>
+      </div>
+      <div class="career-card reveal">
+        <div class="cc-icon" style="background:rgba(248,113,113,.2)">📊</div>
+        <h3>The Business Strategist</h3>
+        <p>Kamu suka strategi, kepemimpinan, dan mengambil keputusan bisnis.</p>
+        <span class="cc-tag" style="background:rgba(248,113,113,.2);color:#991b1b">Entrepreneur · Manajer · Konsultan</span>
+      </div>
+      <div class="career-card reveal">
+        <div class="cc-icon" style="background:rgba(52,211,153,.2)">🧑‍⚕️</div>
+        <h3>The Health Guardian</h3>
+        <p>Kamu peduli kesehatan, detail, dan ingin berdampak langsung pada kehidupan.</p>
+        <span class="cc-tag" style="background:rgba(52,211,153,.2);color:#065f46">Dokter · Perawat · Psikolog</span>
+      </div>
+      <div class="career-card reveal">
+        <div class="cc-icon" style="background:rgba(96,165,250,.2)">🔬</div>
+        <h3>The Science Seeker</h3>
+        <p>Kamu ingin tahu, suka riset mendalam, dan tertarik pada cara kerja dunia.</p>
+        <span class="cc-tag" style="background:rgba(96,165,250,.2);color:#1e40af">Peneliti · Ilmuwan · Dosen</span>
+      </div>
+      <div class="career-card reveal">
+        <div class="cc-icon" style="background:rgba(251,146,60,.2)">🎓</div>
+        <h3>The Educator</h3>
+        <p>Kamu senang berbagi ilmu, sabar, dan ingin menginspirasi generasi berikutnya.</p>
+        <span class="cc-tag" style="background:rgba(251,146,60,.2);color:#92400e">Guru · Trainer · E-Learning Creator</span>
+      </div>
+      <div class="career-card reveal">
+        <div class="cc-icon" style="background:rgba(167,139,250,.15)">⚖️</div>
+        <h3>The Justice Advocate</h3>
+        <p>Kamu peduli keadilan, argumen logis, dan mau membela hak orang lain.</p>
+        <span class="cc-tag" style="background:rgba(167,139,250,.2);color:#5b21b6">Pengacara · Jurnalis · Diplomat</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ QUIZ ══════════════ -->
+<section id="quiz">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Quiz Kepribadian</span>
+      <h2 class="section-title">Mulai Quiz Sekarang!</h2>
+      <p class="section-sub">Jawab 10 pertanyaan sederhana dan temukan karir yang paling cocok untukmu.</p>
+    </div>
+
+    <div class="quiz-box reveal">
+      <!-- Quiz wrapper -->
+      <div id="quiz-main">
+        <div class="quiz-header">
+          <h2>🎯 Quiz Kepribadian Karir</h2>
+          <p>Tidak ada jawaban yang salah — ikuti instingmu!</p>
+          <div class="quiz-progress-wrap">
+            <div class="quiz-progress" id="qProgress"></div>
+          </div>
+          <div class="quiz-progress-label" id="qProgressLabel">Pertanyaan 1 dari 10</div>
+        </div>
+        <div class="quiz-body">
+          <div class="q-number" id="qNumber">Pertanyaan 1</div>
+          <div class="q-text"   id="qText"></div>
+          <div class="q-options" id="qOptions"></div>
+          <div class="quiz-nav">
+            <button class="btn btn-outline" id="btnPrev" onclick="prevQ()" style="visibility:hidden">← Sebelumnya</button>
+            <button class="btn btn-primary" id="btnNext" onclick="nextQ()">Selanjutnya →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result wrapper -->
+      <div id="quiz-result">
+        <div class="result-header">
+          <span class="trophy">🏆</span>
+          <h2 id="resultTitle">Karir Terbaikmu Adalah...</h2>
+          <p id="resultDesc">Berdasarkan kepribadianmu, inilah jalur karir yang paling cocok!</p>
+        </div>
+        <div class="result-body">
+          <h3>✨ Rekomendasi Karir Untukmu</h3>
+          <div class="result-careers" id="resultCareers"></div>
+          <div class="result-retry">
+            <button class="btn btn-primary" onclick="restartQuiz()">🔄 Ulangi Quiz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TIPS ══════════════ -->
+<section class="tips" id="tips">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Tips &amp; Saran</span>
+      <h2 class="section-title">Persiapkan Dirimu</h2>
+      <p class="section-sub">4 hal yang bisa kamu lakukan sekarang untuk membangun masa depan yang lebih cerah.</p>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card reveal">
+        <div class="tip-num">1</div>
+        <div>
+          <h4>Kenali Minat & Bakat</h4>
+          <p>Perhatikan aktivitas apa yang membuatmu lupa waktu. Itu adalah sinyal kuat dari bakat alami dan minat sejatimu.</p>
+        </div>
+      </div>
+      <div class="tip-card reveal">
+        <div class="tip-num">2</div>
+        <div>
+          <h4>Riset Dunia Kerja Modern</h4>
+          <p>Banyak karir baru lahir di era digital. Jangan hanya mengenal pekerjaan tradisional — UX Designer, Data Analyst, dan AI Engineer pun sangat menjanjikan.</p>
+        </div>
+      </div>
+      <div class="tip-card reveal">
+        <div class="tip-num">3</div>
+        <div>
+          <h4>Bangun Portofolio Sejak Dini</h4>
+          <p>Mulai kerjakan proyek kecil sesuai minatmu. Blog, karya seni, kode, atau video — portofolio nyata lebih kuat dari sekadar nilai rapor.</p>
+        </div>
+      </div>
+      <div class="tip-card reveal">
+        <div class="tip-num">4</div>
+        <div>
+          <h4>Cari Mentor &amp; Komunitas</h4>
+          <p>Bergabunglah dengan komunitas atau ikuti webinar di bidang yang kamu minati. Satu percakapan dengan profesional bisa membuka banyak pintu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CTA ══════════════ -->
+<div class="cta-banner reveal">
+  <div class="container">
+    <h2>Siap Temukan Masa Depanmu? 🚀</h2>
+    <p>Butuh kurang dari 3 menit. Mulai sekarang dan ambil langkah pertamamu menuju karir impian!</p>
+    <a href="#quiz" class="btn btn-primary" style="font-size:1.05rem;padding:16px 40px">Mulai Quiz Gratis →</a>
+  </div>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo">🔭 WhoWillIBe</a>
+      <p>Website interaktif yang membantu remaja menemukan karir terbaik berdasarkan kepribadian dan minat mereka.</p>
+    </div>
+    <div>
+      <h5>Navigasi</h5>
+      <ul>
+        <li><a href="#how-it-works">Cara Kerja</a></li>
+        <li><a href="#careers">Jalur Karir</a></li>
+        <li><a href="#quiz">Mulai Quiz</a></li>
+        <li><a href="#tips">Tips</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Karir</h5>
+      <ul>
+        <li><a href="#">Teknologi</a></li>
+        <li><a href="#">Kesehatan</a></li>
+        <li><a href="#">Kreatif</a></li>
+        <li><a href="#">Bisnis</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Info</h5>
+      <ul>
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Kontak</a></li>
+        <li><a href="#">Kebijakan Privasi</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 WhoWillIBe · by Joaquin Leandra Constantilova</span>
+    <div class="social-links">
+      <a href="#" title="Instagram">📸</a>
+      <a href="#" title="Twitter">🐦</a>
+      <a href="#" title="YouTube">▶️</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+/* ── Quiz Data ─────────────────────────────────────────── */
+const questions = [
+  {
+    text: "Saat menghadapi masalah, kamu lebih suka...",
+    options: [
+      { text: "🧠 Menganalisis data & mencari solusi logis", type: "tech" },
+      { text: "🎨 Mencari cara kreatif dan tidak biasa", type: "creative" },
+      { text: "🤝 Berdiskusi dengan orang lain untuk menemukan solusi bersama", type: "social" },
+      { text: "📋 Membuat rencana terstruktur langkah demi langkah", type: "business" },
+    ]
+  },
+  {
+    text: "Kamu paling senang menghabiskan waktu dengan...",
+    options: [
+      { text: "💻 Belajar teknologi, coding, atau gadget baru", type: "tech" },
+      { text: "🎵 Menciptakan sesuatu: musik, gambar, atau tulisan", type: "creative" },
+      { text: "🧑‍🤝‍🧑 Mengobrol, membantu, atau berorganisasi", type: "social" },
+      { text: "📈 Membaca tentang bisnis, ekonomi, atau investasi", type: "business" },
+    ]
+  },
+  {
+    text: "Teman-temanmu sering mengatakan kamu adalah orang yang...",
+    options: [
+      { text: "🔍 Teliti dan selalu ingin tahu cara kerjanya", type: "tech" },
+      { text: "✨ Penuh ide dan sangat imajinatif", type: "creative" },
+      { text: "💛 Pendengar yang baik dan penuh empati", type: "social" },
+      { text: "🎯 Tegas, pemimpin, dan berorientasi hasil", type: "business" },
+    ]
+  },
+  {
+    text: "Kalau diberi project bebas di sekolah, kamu akan...",
+    options: [
+      { text: "🤖 Membuat aplikasi, website, atau robot sederhana", type: "tech" },
+      { text: "🎬 Membuat video, poster, atau karya seni", type: "creative" },
+      { text: "🌍 Membuat kampanye sosial atau kegiatan komunitas", type: "social" },
+      { text: "💼 Merancang ide usaha atau presentasi bisnis", type: "business" },
+    ]
+  },
+  {
+    text: "Lingkungan kerja impianmu adalah...",
+    options: [
+      { text: "🖥️ Kantor modern dengan teknologi canggih", type: "tech" },
+      { text: "🏠 Studio atau tempat yang mendukung kreativitas bebas", type: "creative" },
+      { text: "🏥 Tempat yang langsung berinteraksi dengan banyak orang", type: "social" },
+      { text: "🏙️ Kantor dinamis dengan tim yang kompetitif", type: "business" },
+    ]
+  },
+  {
+    text: "Kamu paling bangga ketika...",
+    options: [
+      { text: "⚡ Berhasil memecahkan masalah teknis yang rumit", type: "tech" },
+      { text: "🎉 Karya atau ideamu mendapat apresiasi orang lain", type: "creative" },
+      { text: "💖 Berhasil membantu seseorang melewati masalah mereka", type: "social" },
+      { text: "📊 Target atau proyekmu berhasil melampaui ekspektasi", type: "business" },
+    ]
+  },
+  {
+    text: "Mata pelajaran yang paling kamu sukai di sekolah adalah...",
+    options: [
+      { text: "📐 Matematika, Fisika, atau Informatika", type: "tech" },
+      { text: "🖌️ Seni, Bahasa Indonesia, atau Sastra", type: "creative" },
+      { text: "🧬 Biologi, IPS, atau Sosiologi", type: "social" },
+      { text: "💰 Ekonomi atau Kewirausahaan", type: "business" },
+    ]
+  },
+  {
+    text: "Kalau kamu punya uang lebih, kamu akan...",
+    options: [
+      { text: "🖱️ Membeli gadget atau kursus online teknologi", type: "tech" },
+      { text: "🎨 Membeli alat seni, buku, atau kursus kreatif", type: "creative" },
+      { text: "🎁 Menyumbang atau membantu orang yang membutuhkan", type: "social" },
+      { text: "💡 Menginvestasikan atau memulai usaha kecil", type: "business" },
+    ]
+  },
+  {
+    text: "Kamu lebih suka bekerja...",
+    options: [
+      { text: "👤 Sendiri dengan fokus penuh dan tenang", type: "tech" },
+      { text: "🎭 Bebas tanpa batas, sesuka eksplorasi", type: "creative" },
+      { text: "👥 Dalam tim yang saling mendukung", type: "social" },
+      { text: "🏆 Dalam kompetisi yang memacu semangat", type: "business" },
+    ]
+  },
+  {
+    text: "Nilai terpenting bagimu dalam sebuah pekerjaan adalah...",
+    options: [
+      { text: "🔬 Inovasi dan terus belajar hal baru", type: "tech" },
+      { text: "🎯 Kebebasan berekspresi dan berkarya", type: "creative" },
+      { text: "💚 Memberi dampak positif bagi masyarakat", type: "social" },
+      { text: "💎 Penghasilan tinggi dan posisi bergengsi", type: "business" },
+    ]
+  }
+];
+
+const careerMap = {
+  tech: {
+    title: "Tech Innovator 💻",
+    desc: "Kamu cocok di dunia teknologi! Kemampuan analitismu dan rasa ingin tahu yang tinggi adalah modal utama.",
+    careers: [
+      {
+        icon: "🧑‍💻", name: "Software Developer / Engineer",
+        desc: "Membangun aplikasi, website, dan sistem perangkat lunak yang digunakan jutaan orang.",
+        skills: ["Programming", "Problem Solving", "Logical Thinking"],
+        major: "Teknik Informatika / Ilmu Komputer",
+        salary: "Rp 8 – 30 Juta/bulan"
+      },
+      {
+        icon: "📊", name: "Data Scientist / Analyst",
+        desc: "Mengolah data besar untuk menemukan insight berharga yang membantu pengambilan keputusan bisnis.",
+        skills: ["Statistics", "Python/R", "Data Visualization"],
+        major: "Statistika / Data Science",
+        salary: "Rp 10 – 35 Juta/bulan"
+      },
+      {
+        icon: "🤖", name: "AI / Machine Learning Engineer",
+        desc: "Merancang dan melatih model kecerdasan buatan untuk berbagai aplikasi modern.",
+        skills: ["Machine Learning", "Math", "Python"],
+        major: "Teknik Informatika / AI",
+        salary: "Rp 15 – 50 Juta/bulan"
+      }
+    ]
+  },
+  creative: {
+    title: "Creative Explorer 🎨",
+    desc: "Jiwa kreatifmu adalah aset terbesar! Dunia membutuhkan orang sepertimu untuk membuat segala sesuatu lebih indah dan bermakna.",
+    careers: [
+      {
+        icon: "🎨", name: "UI/UX Designer",
+        desc: "Merancang tampilan dan pengalaman pengguna aplikasi dan website yang intuitif dan indah.",
+        skills: ["Design Thinking", "Figma/Adobe XD", "Empathy"],
+        major: "Desain Komunikasi Visual / Informatika",
+        salary: "Rp 7 – 25 Juta/bulan"
+      },
+      {
+        icon: "📹", name: "Content Creator / Video Editor",
+        desc: "Menciptakan konten digital yang menghibur, menginspirasi, dan membangun audiens.",
+        skills: ["Storytelling", "Video Editing", "Social Media"],
+        major: "Ilmu Komunikasi / Broadcasting",
+        salary: "Rp 5 – 50 Juta/bulan"
+      },
+      {
+        icon: "✏️", name: "Graphic Designer / Illustrator",
+        desc: "Membuat visual branding, ilustrasi, dan karya grafis untuk berbagai media.",
+        skills: ["Adobe Suite", "Typography", "Composition"],
+        major: "Desain Komunikasi Visual / Seni Rupa",
+        salary: "Rp 5 – 20 Juta/bulan"
+      }
+    ]
+  },
+  social: {
+    title: "Community Builder 🤝",
+    desc: "Empati dan kemampuan interpersonalmu luar biasa! Kamu bisa memberi dampak nyata bagi kehidupan orang lain.",
+    careers: [
+      {
+        icon: "🧑‍⚕️", name: "Psikolog / Konselor",
+        desc: "Membantu orang mengatasi masalah mental dan emosional untuk hidup lebih sehat dan bahagia.",
+        skills: ["Empathy", "Active Listening", "Communication"],
+        major: "Psikologi",
+        salary: "Rp 8 – 25 Juta/bulan"
+      },
+      {
+        icon: "👩‍🏫", name: "Guru / Pendidik",
+        desc: "Menginspirasi generasi muda dan membentuk karakter bangsa melalui pendidikan berkualitas.",
+        skills: ["Teaching", "Patience", "Curriculum Design"],
+        major: "Pendidikan / PGSD",
+        salary: "Rp 5 – 15 Juta/bulan"
+      },
+      {
+        icon: "🌍", name: "Social Worker / NGO",
+        desc: "Bekerja untuk komunitas marginal, advokasi kebijakan, dan program pemberdayaan masyarakat.",
+        skills: ["Advocacy", "Project Management", "Empathy"],
+        major: "Ilmu Sosial / Sosiologi",
+        salary: "Rp 5 – 18 Juta/bulan"
+      }
+    ]
+  },
+  business: {
+    title: "Business Strategist 📈",
+    desc: "Jiwa pemimpin dan visi bisnismu tajam! Kamu akan bersinar di dunia korporasi maupun wirausaha.",
+    careers: [
+      {
+        icon: "🚀", name: "Entrepreneur / Startup Founder",
+        desc: "Membangun bisnis dari nol, menciptakan produk/layanan baru yang menjawab kebutuhan pasar.",
+        skills: ["Leadership", "Risk Taking", "Networking"],
+        major: "Manajemen / Bisnis",
+        salary: "Tak Terbatas 🚀"
+      },
+      {
+        icon: "📋", name: "Business / Management Consultant",
+        desc: "Membantu perusahaan meningkatkan performa, strategi, dan efisiensi operasional.",
+        skills: ["Analytical Thinking", "Presentation", "Strategy"],
+        major: "Manajemen / Akuntansi",
+        salary: "Rp 10 – 40 Juta/bulan"
+      },
+      {
+        icon: "📣", name: "Digital Marketing Specialist",
+        desc: "Merancang strategi pemasaran digital yang efektif untuk meningkatkan brand awareness dan penjualan.",
+        skills: ["SEO/SEM", "Social Media", "Analytics"],
+        major: "Marketing / Ilmu Komunikasi",
+        salary: "Rp 6 – 20 Juta/bulan"
+      }
+    ]
+  }
+};
+
+/* ── State ─────────────────────────────────────────────── */
+let current = 0;
+let scores = { tech: 0, creative: 0, social: 0, business: 0 };
+let answers = new Array(questions.length).fill(null);
+
+/* ── Render Question ───────────────────────────────────── */
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById("qNumber").textContent = `Pertanyaan ${current + 1}`;
+  document.getElementById("qText").textContent   = q.text;
+  document.getElementById("qProgressLabel").textContent = `Pertanyaan ${current + 1} dari ${questions.length}`;
+  document.getElementById("qProgress").style.width = `${((current) / questions.length) * 100}%`;
+  document.getElementById("btnPrev").style.visibility = current === 0 ? "hidden" : "visible";
+  document.getElementById("btnNext").textContent =
+    current === questions.length - 1 ? "Lihat Hasil 🎉" : "Selanjutnya →";
+
+  const container = document.getElementById("qOptions");
+  container.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "q-opt" + (answers[current] === i ? " selected" : "");
+    btn.textContent = opt.text;
+    btn.onclick = () => selectOption(i);
+    container.appendChild(btn);
+  });
+}
+
+function selectOption(i) {
+  answers[current] = i;
+  document.querySelectorAll(".q-opt").forEach((b, idx) => {
+    b.classList.toggle("selected", idx === i);
+  });
+}
+
+function nextQ() {
+  if (answers[current] === null) {
+    alert("Pilih salah satu jawaban dulu ya! 😊");
+    return;
+  }
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function prevQ() {
+  if (current > 0) { current--; renderQuestion(); }
+}
+
+function showResult() {
+  // tally scores
+  scores = { tech: 0, creative: 0, social: 0, business: 0 };
+  questions.forEach((q, qi) => {
+    if (answers[qi] !== null) {
+      scores[q.options[answers[qi]].type]++;
+    }
+  });
+
+  // update progress bar to 100%
+  document.getElementById("qProgress").style.width = "100%";
+
+  // find top type
+  const top = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+  const data = careerMap[top];
+
+  document.getElementById("resultTitle").textContent = data.title;
+  document.getElementById("resultDesc").textContent  = data.desc;
+
+  const container = document.getElementById("resultCareers");
+  container.innerHTML = data.careers.map((c, idx) => `
+    <div class="result-career-card">
+      <div class="rcc-icon">${c.icon}</div>
+      <div class="rcc-content">
+        <h4>${idx === 0 ? "⭐ " : ""}${c.name}</h4>
+        <p>${c.desc}</p>
+        <div class="rcc-tags">
+          ${c.skills.map(s => `<span class="rcc-tag">${s}</span>`).join("")}
+          <span class="rcc-tag lav">📚 ${c.major}</span>
+        </div>
+        <div class="salary-badge">💰 ${c.salary}</div>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("quiz-main").style.display   = "none";
+  document.getElementById("quiz-result").style.display = "block";
+  document.getElementById("quiz-result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function restartQuiz() {
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  scores  = { tech: 0, creative: 0, social: 0, business: 0 };
+  document.getElementById("quiz-result").style.display = "none";
+  document.getElementById("quiz-main").style.display   = "block";
+  renderQuestion();
+  document.getElementById("quiz-main").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ── Scroll Reveal ─────────────────────────────────────── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+/* ── Mobile Menu ───────────────────────────────────────── */
+function toggleMenu() {
+  const links = document.querySelector(".nav-links");
+  const cta   = document.querySelector(".nav-cta");
+  if (!links) return;
+  if (links.style.display === "flex") {
+    links.style.display = ""; cta.style.display = "";
+  } else {
+    links.style.cssText = "display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:20px 24px;gap:16px;border-bottom:1px solid #E5E7EB;z-index:99";
+    cta.style.cssText   = "display:flex;padding:0 24px 20px;position:absolute;top:220px;left:0;right:0;background:#fff;z-index:99";
+  }
+}
+
+/* ── Init ──────────────────────────────────────────────── */
+renderQuestion();
+</script>
+
+</body>
+</html>
